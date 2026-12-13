@@ -11,7 +11,7 @@ from datetime import datetime
 
 # --- Application Setup ---
 app = Flask(__name__)
-app.secret_key = 'supersecretkeyforhackathon-crud-final'
+app.secret_key = os.environ.get("SECRET_KEY", "change-this-secret-key")
 
 # --- Database Setup ---
 def get_db_connection():
@@ -50,11 +50,8 @@ def init_db_if_needed():
 init_db_if_needed()
 
 # --- Gemini AI Setup ---
-API_KEYS = [
-    "AIzaSyBZ_Mea6_FaJVcWTYhc4r1OAlGzjdQIkxw", "AIzaSyCyuyG-IxIyJYp4sw5BpJCPWUlUvG-M9lw",
-    "AIzaSyA9rvL4I_VTJ6SPGZ19Ug-xbXfUxT5GZrU", "AIzaSyDZS2J4I02v_fogb47qbpFzUOiZFpt8-CI",
-    "AIzaSyAfX5U8uu5fLpqTNEn9pvibUWh9PWLAFrk", "AIzaSyDdFU9MHjKf6Ga-cXzvE-niOnGACx8BQI4",
-]
+# Comma-separated list in the GEMINI_API_KEYS environment variable
+API_KEYS = [k.strip() for k in os.environ.get("GEMINI_API_KEYS", "YOUR_GEMINI_API_KEY").split(",") if k.strip()]
 key_cycler = itertools.cycle(API_KEYS)
 
 def get_gemini_model():
